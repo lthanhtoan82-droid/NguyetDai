@@ -1,0 +1,49 @@
+HƯỚNG DẪN ĐƯA NGUYỆT ĐÀI LÊN GITHUB VÀ CẬP NHẬT
+
+A. Đưa lên GitHub
+1. Giải nén file zip.
+2. Trên github.com bấm New repository, đặt tên (ví dụ nguyet-dai), chọn Public.
+3. Bấm "uploading an existing file", kéo TOÀN BỘ nội dung bên trong thư mục (gồm cả thư mục assets và js), rồi bấm Commit changes. Nên dùng máy tính.
+4. Vào Settings > Pages > Source: Deploy from a branch > main, / (root) > Save.
+5. Đợi vài phút, game chạy tại: https://TEN-TAI-KHOAN.github.io/nguyet-dai/
+Nên chơi qua link này. Mở index.html trực tiếp trên máy thì màu nhân vật đối thủ và icon skill có thể hiển thị sai.
+
+B. Cấu trúc
+index.html      khung trang
+style.css       giao diện
+js/skill.js     danh sách skill (tên, mana, hồi chiêu, mô tả, hiệu ứng)
+js/cap-bac.js   chỉ số, cấp bậc, tư chất
+js/game.js      đánh nhau, máy, màn hình
+js/anh.js       khai báo ảnh
+js/khung-hinh.js toạ độ khung hình nhân vật
+assets/         ảnh
+
+C. Khi cần thêm hoặc cập nhật, gửi cho mình
+Cách chắc nhất: tải repo về (nút Code > Download ZIP) và gửi cả file zip đó kèm yêu cầu.
+Nếu zip quá nặng, gửi theo việc cần làm:
+- Đổi số liệu, cấp bậc, tư chất: js/skill.js, js/cap-bac.js
+- Sửa sát thương hoặc lỗi đánh nhau: js/game.js, js/skill.js, js/cap-bac.js
+- Thêm skill mới: cả thư mục js, index.html, ảnh hiệu ứng nếu có
+- Sửa hình ảnh: ảnh liên quan trong assets, js/game.js, js/khung-hinh.js, ảnh chụp lỗi
+- Sửa giao diện: index.html, style.css, js/game.js, ảnh chụp màn hình
+
+D. Mẫu yêu cầu (chép rồi điền)
+Thêm skill:
+  Tên:
+  Cấp (Hoàng/Huyền/Địa/Thiên):
+  Tư chất và chỉ số tối thiểu:
+  Mana, hồi chiêu:
+  Tác dụng (sát thương, tầm, hiệu ứng, thời gian):
+  Hình ảnh mong muốn (hoặc gửi ảnh):
+Sửa lỗi:
+  Skill hoặc màn hình bị lỗi:
+  Làm gì thì bị:
+  Đang thấy gì, mong muốn thế nào:
+  Ảnh hoặc video chụp lỗi:
+
+E. Sau khi mình gửi file đã sửa
+Vào repo, mở đúng thư mục, bấm Add file > Upload files, kéo file mới vào (cùng tên sẽ ghi đè), rồi Commit changes.
+
+F. Thêm skill bị động mới (để Thiên Nhân Hợp Nhất tăng được)
+1. Trong js/skill.js, thêm skill vào danh sách SK rồi thêm tên vào PSN.
+2. Trong js/game.js, mọi con số hiệu ứng của nó viết là pv(a, số). Ví dụ: hồi pv(a,5) HP/giây.

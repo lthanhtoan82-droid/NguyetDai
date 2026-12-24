@@ -1,0 +1,21 @@
+:root{color-scheme:dark;--ink:#171a33;--stone:#2b2c3c;--moon:#e8eefc;--lamp:#ffbe5c;--jade:#62d5e8}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--moon);font:14px/1.5 "Be Vietnam Pro",sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+#w{position:relative;width:min(100vw,177.7vh);aspect-ratio:16/9;container-type:size}
+canvas{width:100%;height:100%;display:block}
+#ui{position:absolute;inset:0;overflow:auto;padding:3cqh 4cqw}
+#ui:empty{display:none}
+h1,h2{font-family:Bungee,sans-serif;font-weight:400;margin:0 0 2cqh;color:var(--lamp);text-align:center;text-shadow:0 3px 0 #000}
+h1{font-size:clamp(26px,7cqw,66px);margin-top:4cqh}
+button,select{font:700 14px "Be Vietnam Pro",sans-serif;color:var(--moon);background:var(--stone);border:2px solid #6a6b82;border-radius:3px;padding:7px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--lamp);outline:none}
+button.go{background:var(--lamp);color:#241505;border-color:#fff0c8}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+.pn{background:#12142aee;border:2px solid #4a4c6a;padding:10px 16px;max-width:720px;margin:8px auto}
+summary{cursor:pointer;color:var(--jade);font-weight:700;padding:3px 0}
+table{width:100%;border-collapse:collapse}td{padding:2px 6px;border-bottom:1px solid #ffffff1c}td button{padding:0 11px}
+button{min-height:40px;border-radius:8px;transition:transform .08s}button:active{transform:scale(.94)}button.go{font-size:17px;padding:9px 28px;box-shadow:0 4px 0 #8a5a14}
+.pn{border-radius:12px;box-shadow:0 8px 30px #0009}td button{min-height:28px}
+.dt{position:fixed;left:8%;right:8%;bottom:8px;max-height:70%;overflow:auto;display:flex;gap:14px;background:#12142a;border:2px solid;border-radius:12px;padding:12px;box-shadow:0 8px 30px #000}.dt img{width:80px;height:80px}.dt b{font-size:18px;color:var(--lamp)}
+.cd{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}.cd button{padding:6px;font-weight:400;font-size:12px}.cd img{width:56px;height:56px;display:block;margin:auto;mix-blend-mode:screen}.cd b{display:block;font-size:14px;color:var(--lamp)}
+meter{width:90px}
