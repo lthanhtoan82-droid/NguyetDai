@@ -95,7 +95,7 @@ function V12(r){r.im='v12';return r}
 function V13(r){r.im='v13';return r}
 function V14(r){r.im='v14';return r}
 function V7(r){r.im='v7';return r}
-const PASSIVE=['immortal','tiger','iron','taiji','buff','will','rage','shield','blink','sword','calm','tieuluc','sun','seven','dark','mirror','ubo','clone','absorb','stealth'];
+const PASSIVE=['immortal','tiger','iron','taiji','buff','will','rage','shield','blink','sword','calm','tieuluc','cuuu','sun','seven','dark','mirror','ubo','clone','absorb','stealth'];
 function popClone(owner,att){const c=owner.clone;owner.clone=null;vfx(SK[32][4],c.x,375,.45);say({x:c.x,y:0},'Ảo ảnh!','#cdf');S.parry();damage(owner,att,40,1,.4,20)}
 function V6(r){r.im='v6';return r}
 function V5(r){r.im='v5';return r}
@@ -122,5 +122,70 @@ SK.push(
 ['Hám Địa Thối',20,6,'Dậm đất, 3 gai đá trồi liên tiếp, mỗi gai 28 ST vật lý, hất tung',V17(4)]);
 SK[84][4].op='source-over'; // gai đá giữ màu thật, không cộng sáng
 PSN.push('Nguyên Thần Pháp');PSID.push(81);
+const V18=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v18';return r};
+SK.push(
+['Đào Hoa Sát',15,8,'Giữ phím: gió hoa đào quét phía trước, 14 ST phép mỗi 0,2s, đẩy lùi nhẹ; tối đa 5s, tốn 12 Mana/s. Hồi chiêu tính sau khi ngừng',V18(0)],
+['Bất Diệt Thể',0,0,'Bị động: cứ nhận đủ 300 ST thì bất tử và miễn khống chế 1s (hồi 6s, trong lúc hồi không cộng dồn)',V18(1)],
+['Kiếm Khí Trường Tồn',25,7.5,'Kiếm khí dài bay xuyên màn hình, 65 ST phép; trúng thì bào 12 Mana/s của địch trong 4s',V18(2)],
+['Thiên Long Bát Âm',40,11.5,'Gảy đàn phóng 8 luồng âm ba so le, mỗi luồng 32 ST phép',V18(3)],
+['Dịch Cân Kinh',0,0,'Bị động: hiệu ứng xấu trên người bị hóa giải sau 0,3s, mỗi hiệu ứng đổi thành +25 HP và +15 Mana (hồi 1,5s)',V18(4)]);
+PSN.push('Bất Diệt Thể','Dịch Cân Kinh');PSID.push(86,89);
+const V19=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v19';return r};
+SK.push(
+['Thiên La Thủ',25,12,'6 giây: J thành chưởng khí bay xa 280px, 24 ST vật lý, hưởng Sức mạnh và Tốc đánh. Hồi chiêu tính sau khi hết',V19(0)],
+['Quyền Tâm Kiếm',40,11.5,'Lơ lửng 0,8s tỏa kiếm quanh người: 6 nhịp 32 ST phép, nhịp cuối hất văng; né được đòn quét thấp',V19(1)],
+['Sinh Tử Bộ',50,0,'1 lần/trận: hút máu để cân bằng hai bên, chuyển tối đa 350 HP. Máu bạn nhiều hơn thì bị hút ngược',V19(2)],
+['Hoành Tảo Thiên Quân',25,7.5,'Quét thương quanh người 55 ST rồi chém sóng bán nguyệt 75 ST vật lý, xuyên nhẹ giáp',V19(3)],
+['Tế Khí Pháp',0,0,'1 lần/trận: đốt hết Mana, mỗi 1 Mana hồi 3 HP (tối đa 450). Từ đó đến hết trận không hồi Mana',V19(4)]);
+const V20=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v20';return r};
+SK.push(
+['Bất Động Minh Vương',0,0,'Bị động: đứng yên, không ra đòn 2s được 1 lớp lá chắn 30 ST, tối đa 3 lớp',V20(0)],
+['Cửu U Châm',0,0,'1 lần/trận, 120s: +35% sức mạnh, +30% tốc đánh, +25% nhanh nhẹn, +12 HP/s, +10 Mana/s. Hết 120s mà trận chưa xong thì tự thua',V20(1)],
+['Thiên Lôi Động',30,8.5,'Nhảy giáng xuống chỗ địch, sét quanh người 110 ST phép, tê liệt 2,5s: giảm 30% nhanh nhẹn và 25% tốc đánh',V20(2)],
+['Cổ Thần Quyết',0,0,'Bị động: tổng ST đã chịu đạt 10 / 100 / 1000 / 5000 / 8000 thì tăng chỉ số vĩnh viễn trong trận',V20(3)],
+['Đại Thiên Lục',0,0,'Bị động: hiệu ứng xấu bạn nhận bị chép sang địch với thời gian gấp đôi (phong ấn, khóa skill tối đa 3s)',V20(4)]);
+PSN.push('Bất Động Minh Vương','Cổ Thần Quyết','Đại Thiên Lục');PSID.push(95,98,99);
+const owns=(a,i)=>a.sl.includes(i)&&!lack(i,a.p0||a.p,a.tc).length;
+// Cổ Thần Quyết: [mốc ST, tăng chỉ số theo thứ tự ST]
+const COTHAN=[[10,{4:1,5:1}],[100,{4:2,5:2,6:2,0:1}],[1000,{0:2,3:3,4:3}],[5000,{0:5,3:5,4:2,7:2}],[8000,Object.fromEntries([...Array(10).keys()].map(i=>[i,10]))]];
+function coThan(a){if(!owns(a,98))return;while(!end&&(a.ctl||0)<COTHAN.length&&(a.taken||0)>=COTHAN[a.ctl||0][0]){
+  const up=COTHAN[a.ctl||0][1];a.ctl=(a.ctl||0)+1;const hp=(up[3]||0)*10,mp=(up[8]||0)*6;a.max+=hp;a.hp+=hp;a.mm+=mp;a.ctg=.6;say(a,'Cổ Thần mốc '+a.ctl,'#ffd35c');vfx(SK[98][4],a.x,385-a.y,.6,1,1.2)}}
+// Đại Thiên Lục: chép hiệu ứng xấu vừa nhận sang đối thủ
+const DEBUFF=['poison','bt','chill','shred','seal','hush','weak','curse','drain','para'];
+function daiThien(a,o){const last=a.dtl||(a.dtl={});if(!owns(a,99)||end)return;let n=0;
+ for(const k of DEBUFF){const v=a[k]||0;if(v>(last[k]||0)+.001){let t=2*v*ten(o);if(k=='seal'||k=='hush')t=Math.min(3,t);
+     o[k]=Math.max(o[k]||0,t);if(k=='bt')o.burn=Math.max(o.burn,Math.min(3,a.burn*2));(o.dtl||(o.dtl={}))[k]=o[k];n++}
+   last[k]=v}
+ if(n){say(o,'Đại Thiên Lục ×2','#c58cff');vfx(SK[99][4],o.x,385-o.y,.45,o.f,1)}}
+// cộng dồn sát thương cho Bất Diệt Thể; trả về true nếu vừa kích hoạt
+function took(d,v){d.taken=(d.taken||0)+v;if(!d.sl.includes(86)||lack(86,d.p0||d.p,d.tc).length||d.bdcd>0||d.hp<=0)return false;
+ d.bdsum=(d.bdsum||0)+v;if(d.bdsum<300)return false;
+ d.bdsum=0;d.bdcd=6;d.bd=pv(d,1);d.inv=Math.max(d.inv,d.bd);d.st=0;d.push=0;say({x:d.x,y:d.y+45},'Bất Diệt!','#ffd35c');vfx(SK[86][4],d.x,375-d.y,.6,1,1.2);return true}
+// Dịch Cân Kinh
+function dichCan(a,o,dt){a.dcg-=dt;a.dcd-=dt;if(!a.sl.includes(89)||lack(89,a.p0||a.p,a.tc).length||end||a.hp<=0)return;
+ const on={poison:a.poison>0,burn:a.burn>0,chill:a.chill>0,shred:a.shred>0,seal:a.seal>0,hush:a.hush>0,weak:a.weak>0,curse:a.curse>0,drain:a.drain>0,para:a.para>0,marks:o.marks>0},age=a.dcage||(a.dcage={}),ripe=[];
+ for(const k in on){age[k]=on[k]?(age[k]||0)+dt:0;if(age[k]>=.3)ripe.push(k)}
+ if(!ripe.length||a.dcd>0)return;
+ for(const k of ripe){age[k]=0;if(k=='marks')o.marks=0;else{a[k]=0;if(k=='burn')a.tick=0}}
+ const h=Math.round(pv(a,25)*ripe.length),m=Math.round(pv(a,15)*ripe.length);a.hp=Math.min(a.max,a.hp+h);a.mp=Math.min(a.mm,a.mp+m);a.dcd=1.5;a.dcg=.6;
+ say(a,'Hóa giải +'+h+' HP +'+m+' MP','#9f9');vfx(SK[89][4],a.x,385-a.y,.6,1,1.1)}
 // hệ số thời gian hiệu ứng xấu còn lại sau Nguyên Thần Pháp
 const ten=a=>a.sl.includes(81)&&!lack(81,a.p0||a.p,a.tc).length?1-pv(a,.3):1;
+
+const V21=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v21';return r};
+SK.push(
+['Ách Nạn Độc Thể',0,0,'Bị động: mỗi 5s tỏa sương độc quanh mình (bán kính 100) trong 2,5s. Địch đứng trong sương mất 10 HP mỗi 0,5s và giảm 15% Giáp, Kháng',V21(0)],
+['Huyết Ma Kinh',0,0,'Bị động: mỗi 10% máu đã mất, J dài thêm 8%. Dưới 20% máu, J thành huyết trảm tầm 200',V21(1)],
+['Độc Tôn Công',0,0,'Bị động: Sức mạnh, Tốc đánh, Nhanh nhẹn, Giáp, hai Kháng, Kháng hiệu ứng về 0, cứ 4s +3 (tối đa 18 ở giây 24). Giây 28 lặp lại',V21(2)],
+['Âm Dương Chưởng',35,9.5,'Lao tới đánh chưởng trắng 60 ST phép, chưởng đen 60 ST ập từ sau lưng địch. Trúng cả hai: tổng 300 ST và choáng 1s',V21(3)],
+['Thăng Tiên Ý',50,0,'1 lần/trận, chỉ khi dưới 100 HP: 15s hóa tiên, hồi 500 HP, +2 mọi chỉ số, J xa hơn và đòn thứ 3 phóng kiếm khí, lướt thành dịch chuyển, cúi có giáp 60, nhảy cao và lơ lửng (giữ W)',V21(4)]);
+PSN.push('Ách Nạn Độc Thể','Huyết Ma Kinh','Độc Tôn Công');PSID.push(100,101,102);
+
+const V22=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v22';return r};
+SK.push(
+['Đạo Tâm Chủng Ma',0,0,'Bị động: đánh trúng gắn ấn (10s, làm mới khi trúng tiếp). Mỗi 5s ấn đốt 15 MP địch, bạn hồi 15 MP và 25 HP',V22(0)],
+['Thần Chiếu Ngọc Sách',0,0,'Bị động: +5 tư chất trong trận (tối đa 10), Kháng Phép và Kháng hiệu ứng +20%',V22(1)],
+['Pháp Thiên Tượng Địa',50,18,'Gọi Pháp Tướng 8s tự đuổi đánh, mỗi đòn 35 ST vật lý. Địch đánh đủ 200 ST thì tan',V22(2)],
+['Ngũ Lôi Quyết',30,8.5,'5 tia sét đuổi theo địch, cách nhau 0,25s, mỗi tia 35 ST phép và khựng 0,15s. Di chuyển liên tục để né',(()=>{const r=[510,170,220,110,770,110,770];r.im='v22';return r})()],
+['Trảm Thiên',45,14,'Chém tới 140 ST vật lý, để lại vết nứt 6s: đứng gần chịu 25 ST chuẩn mỗi 0,5s và chậm 25%',V22(4)]);
+PSN.push('Đạo Tâm Chủng Ma','Thần Chiếu Ngọc Sách');PSID.push(105,106);
