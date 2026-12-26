@@ -43,7 +43,7 @@ function setTc(d){tc=Math.max(0,Math.min(10,tc+Math.min(d,50-sum(pts)-tc)));stat
 function detail(){if(info<0)return'';const i=info,s=SK[i],[r,need,req]=rank(i),miss=lack(i,pts,tcx());
 return`<div class="dt" style="border-color:${RC[r]}"><img alt="" src="${ico(i)}"><div><b>${s[0]}</b><br><span style="color:${RC[r]}">${RANK[r]} cấp</span>, loại ${TABS[cat(i)]}<br>${s[3]}<br>Mana ${s[1]}, hồi chiêu ${s[2]}s (thực tế ${(s[2]*(1-pts[9]*.025)).toFixed(1)}s)<br>Yêu cầu: tư chất ${need}${req.map(([k,m])=>', '+ST[k][0]+' '+m).join('')}${miss.length?`<br><span style="color:#ff8a6a">Chưa đủ: ${miss.join(', ')}. Vào đấu sẽ không dùng được.</span>`:''}<div class="row">${btn('Đặt vào phím '+KEYS[sel],`info=-1;put(${i})`,'go')}${btn('Đóng','info=-1;build()')}</div></div></div>`}
 let tab=0;const TABS=['Tất cả','Tấn công','Phòng thủ','Buff','Khống chế'];
-const cat=i=>[5,6,13,20,25,30,32,34,38,42,51,55,61,67,70,78,81,83,86,89,111].includes(i)?2:[0,1,11,14,15,21,26,29,45,46,56,57,60,62,63,64,69,71,73,74,90,92,94,96,102,104,106,109,110,113].includes(i)?3:[16,18,19,27,31,33,35,37,40,49,52,65,72,114].includes(i)?4:1;
+const cat=i=>[5,6,13,20,25,30,32,34,38,42,51,55,61,67,70,78,81,83,86,89,111].includes(i)?2:[0,1,11,14,15,21,26,29,45,46,56,57,60,62,63,64,69,71,73,74,90,92,94,96,102,104,106,109,110,113,116,118,119].includes(i)?3:[16,18,19,27,31,33,35,37,40,49,52,65,72,114].includes(i)?4:1;
 function build(){const sy=ui.scrollTop;scene='build';ui.innerHTML=`<h2>Xếp skill</h2><div class="pn">Chọn một ô phím, rồi chọn skill để đặt vào. Skill đang ở ô khác sẽ đổi chỗ.
 <div class="row">${slots.map((s,i)=>btn(`${KEYS[i]}: ${SK[s][0]}`,`sel=${i};build()`,i==sel?'go':'')).join('')}</div><div class="row">${TABS.map((t,k)=>btn(`${t} (${k?SK.filter((s,i)=>cat(i)==k).length:SK.length})`,`tab=${k};ui.scrollTop=0;build()`,k==tab?'go':'')).join('')}</div><div class="cd">${SK.map((s,i)=>tab&&cat(i)!=tab?'':`<button class="${slots[sel]==i?'go':''}" style="border-color:${RC[rank(i)[0]]}" onclick="info=${i};build()"><img alt="" src="${ico(i)}">${s[0]}${slots.includes(i)?` [${KEYS[slots.indexOf(i)]}]`:''}</button>`).join('')}</div></div><div class="row">${btn('Về menu','menu()')}${btn('Tiếp: chỉ số','info=-1;stats()','go')}</div>${detail()}`;ui.scrollTop=sy}
 function put(s){const j=slots.indexOf(s);if(j>=0)slots[j]=slots[sel];slots[sel]=s;sel=(sel+1)%5;build()}
@@ -66,6 +66,7 @@ R['Đào Hoa Sát']=[1,3,[]];R['Bất Diệt Thể']=[2,5,[[4,18]]];R['Kiếm Kh
 R['Ách Nạn Độc Thể']=[1,3,[]];R['Huyết Ma Kinh']=[2,4,[]];R['Độc Tôn Công']=[2,5,[[7,15]]];R['Âm Dương Chưởng']=[2,6,[[0,15],[8,4]]];R['Thăng Tiên Ý']=[3,10,[]];
 
 R['Đạo Tâm Chủng Ma']=[2,5,[[8,4]]];R['Thần Chiếu Ngọc Sách']=[2,4,[]];R['Pháp Thiên Tượng Địa']=[3,7,[[0,20]]];R['Ngũ Lôi Quyết']=[1,3,[]];R['Trảm Thiên']=[3,8,[[0,22],[2,18]]];
+R['Kình Thiên Kiếm']=[3,8,[[0,22]]];R['Hung Thần Ác Trảo']=[1,3,[[0,14]]];R['Bách Hoa Điêu Linh']=[3,7,[[8,4]]];R['Niết Bàn Chỉ']=[2,4,[]];R['Thập Nhật Phần Thiên']=[3,10,[[8,9]]];
 const tcx=(t=tc,l=slots)=>l.includes(106)&&t>=4?Math.min(10,t+5):t;
 
 R['Bát Nạn Ma Công']=[3,9,[[3,10],[7,20]]];R['Nhu Thuật']=[1,1,[]];R['Hắc Lang Quyền']=[2,5,[[2,16]]];R['Thần Niệm Hóa Thiên']=[3,8,[[8,5],[0,20]]];R['Linh Áp']=[1,3,[]];

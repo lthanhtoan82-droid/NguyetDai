@@ -95,7 +95,7 @@ function V12(r){r.im='v12';return r}
 function V13(r){r.im='v13';return r}
 function V14(r){r.im='v14';return r}
 function V7(r){r.im='v7';return r}
-const PASSIVE=['immortal','tiger','iron','taiji','buff','will','rage','shield','blink','sword','calm','tieuluc','cuuu','sun','seven','dark','mirror','ubo','clone','absorb','stealth'];
+const PASSIVE=['immortal','tiger','iron','taiji','buff','will','rage','shield','blink','sword','calm','tieuluc','cuuu','actrao','nieban','sun','seven','dark','mirror','ubo','clone','absorb','stealth'];
 function popClone(owner,att){const c=owner.clone;owner.clone=null;vfx(SK[32][4],c.x,375,.45);say({x:c.x,y:0},'Ảo ảnh!','#cdf');S.parry();damage(owner,att,40,1,.4,20)}
 function V6(r){r.im='v6';return r}
 function V5(r){r.im='v5';return r}
@@ -151,7 +151,7 @@ const COTHAN=[[10,{4:1,5:1}],[100,{4:2,5:2,6:2,0:1}],[1000,{0:2,3:3,4:3}],[5000,
 function coThan(a){if(!owns(a,98))return;while(!end&&(a.ctl||0)<COTHAN.length&&(a.taken||0)>=COTHAN[a.ctl||0][0]){
   const up=COTHAN[a.ctl||0][1];a.ctl=(a.ctl||0)+1;const hp=(up[3]||0)*10,mp=(up[8]||0)*6;a.max+=hp;a.hp+=hp;a.mm+=mp;a.ctg=.6;say(a,'Cổ Thần mốc '+a.ctl,'#ffd35c');vfx(SK[98][4],a.x,385-a.y,.6,1,1.2)}}
 // Đại Thiên Lục: chép hiệu ứng xấu vừa nhận sang đối thủ
-const DEBUFF=['poison','bt','chill','shred','seal','hush','weak','curse','drain','para'];
+const DEBUFF=['poison','bt','chill','shred','seal','hush','weak','curse','drain','para','slw','bld','aoc'];
 function daiThien(a,o){const last=a.dtl||(a.dtl={});if(!owns(a,99)||end)return;let n=0;
  for(const k of DEBUFF){const v=a[k]||0;if(v>(last[k]||0)+.001){let t=2*v*ten(o);if(k=='seal'||k=='hush')t=Math.min(3,t);
      o[k]=Math.max(o[k]||0,t);if(k=='bt')o.burn=Math.max(o.burn,Math.min(3,a.burn*2));(o.dtl||(o.dtl={}))[k]=o[k];n++}
@@ -163,7 +163,7 @@ function took(d,v){d.taken=(d.taken||0)+v;if(!d.sl.includes(86)||lack(86,d.p0||d
  d.bdsum=0;d.bdcd=6;d.bd=pv(d,1);d.inv=Math.max(d.inv,d.bd);d.st=0;d.push=0;say({x:d.x,y:d.y+45},'Bất Diệt!','#ffd35c');vfx(SK[86][4],d.x,375-d.y,.6,1,1.2);return true}
 // Dịch Cân Kinh
 function dichCan(a,o,dt){a.dcg-=dt;a.dcd-=dt;if(!a.sl.includes(89)||lack(89,a.p0||a.p,a.tc).length||end||a.hp<=0)return;
- const on={poison:a.poison>0,burn:a.burn>0,chill:a.chill>0,shred:a.shred>0,seal:a.seal>0,hush:a.hush>0,weak:a.weak>0,curse:a.curse>0,drain:a.drain>0,para:a.para>0,marks:o.marks>0},age=a.dcage||(a.dcage={}),ripe=[];
+ const on={poison:a.poison>0,burn:a.burn>0,chill:a.chill>0,shred:a.shred>0,seal:a.seal>0,hush:a.hush>0,weak:a.weak>0,curse:a.curse>0,drain:a.drain>0,para:a.para>0,slw:a.slw>0,bld:a.bld>0,aoc:a.aoc>0,marks:o.marks>0},age=a.dcage||(a.dcage={}),ripe=[];
  for(const k in on){age[k]=on[k]?(age[k]||0)+dt:0;if(age[k]>=.3)ripe.push(k)}
  if(!ripe.length||a.dcd>0)return;
  for(const k of ripe){age[k]=0;if(k=='marks')o.marks=0;else{a[k]=0;if(k=='burn')a.tick=0}}
@@ -198,3 +198,15 @@ SK.push(
 ['Thần Niệm Hóa Thiên',50,18,'Lĩnh vực bán kính 320 trong 6s: khi đứng trong đó, đòn J và skill của bạn không Parry được',V24(3)],
 ['Linh Áp',0,0,'Bị động: khi địch thua bạn từ 3 chỉ số, địch giảm 12% tốc chạy, 10% Tốc đánh và 10% ST',V24(4)]);
 PSN.push('Bát Nạn Ma Công','Nhu Thuật','Linh Áp');PSID.push(110,111,114);
+
+const V25=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v25';return r};
+SK.push(
+['Kình Thiên Kiếm',45,14,'Cự kiếm giáng xuống chỗ địch đang đứng: 240 ST (nửa hưởng Sức mạnh, tính Kháng phép), không đỡ được, hất tung, chậm 40% trong 2,5s. Rìa kiếm 60 ST. Chạy khỏi vòng vàng để né',V25(0)],
+['Hung Thần Ác Trảo',25,11,'8 giây: J thành chuỗi 5 đòn trảo (26, 26, 40 hất tại chỗ, 45 đập xuống, 55 chém X). Đòn X gây chảy máu 12 HP/s trong 4s và ấn khiến địch chịu thêm 25% ST trong 5s. Hồi chiêu tính sau khi hết',V25(1)],
+['Bách Hoa Điêu Linh',40,13.5,'Luồng hoa bay nhanh: 80 + 1,2 × Mana hiện có của địch, trúng thì đốt sạch Mana địch',V25(2)],
+['Niết Bàn Chỉ',15,6,'Giữ phím tối đa 4s: mỗi giây tốn 18 Mana, hồi 45 HP (tối đa 180). Trúng đòn là ngắt. Hồi chiêu tính sau khi ngừng',V25(3)],
+['Thập Nhật Phần Thiên',0,0,'Giữ phím: mỗi 0,5s hiến vĩnh viễn 10% Mana tối đa đổi 1 mặt trời (tối đa 10). Mỗi mặt trời đốt địch toàn sân 6 ST/s, thêm một mặt trời thì tất cả mạnh thêm 15%. Đủ 10 mặt trời thì hết Mana cả trận',V25(4)]);
+// Thập Nhật: tổng ST mỗi giây của n mặt trời
+const sunDps=(a,n)=>pv(a,6)*n*(1+.15*(n-1));
+// sát thương trực tiếp theo thời gian (chảy máu, mặt trời)
+function dot(o,d,v,c){if(d.inv>0||end||d.hp<=0)return;v=Math.max(1,Math.round(v*(d.aoc>0?1.25:1)));d.hp=Math.max(0,d.hp-v);say(d,v,c);took(d,v);if(!d.hp&&!phoenix(d,o)){end=1;d.st=99;S.ko();setTimeout(()=>over(d==E),1500)}}
