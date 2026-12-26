@@ -189,3 +189,12 @@ SK.push(
 ['Ngũ Lôi Quyết',30,8.5,'5 tia sét đuổi theo địch, cách nhau 0,25s, mỗi tia 35 ST phép và khựng 0,15s. Di chuyển liên tục để né',(()=>{const r=[510,170,220,110,770,110,770];r.im='v22';return r})()],
 ['Trảm Thiên',45,14,'Chém tới 140 ST vật lý, để lại vết nứt 6s: đứng gần chịu 25 ST chuẩn mỗi 0,5s và chậm 25%',V22(4)]);
 PSN.push('Đạo Tâm Chủng Ma','Thần Chiếu Ngọc Sách');PSID.push(105,106);
+
+const V24=row=>{const r=[row*170,170,260,130,390,650,910];r.im='v24';return r};
+SK.push(
+['Bát Nạn Ma Công',0,0,'Bị động: mỗi 10s một chỉ số bị ép về 0 (trừ Máu), đủ 8 ở giây 80. Sống tới giây 100 thì Giác Ngộ: lấy lại chỉ số, mỗi lần trúng đòn +2 Giáp và hai Kháng (tối đa +30)',V24(0)],
+['Nhu Thuật',0,0,'Bị động: Parry thành công hất đối thủ ở gần lùi khoảng 220px',V24(1)],
+['Hắc Lang Quyền',35,12,'Hóa sói 1,2 đến 2,6s theo Tốc đánh và Nhanh nhẹn: không thể bị đánh, bám địch, mỗi 0,3s đánh 18 ST vật lý',V24(2)],
+['Thần Niệm Hóa Thiên',50,18,'Lĩnh vực bán kính 320 trong 6s: khi đứng trong đó, đòn J và skill của bạn không Parry được',V24(3)],
+['Linh Áp',0,0,'Bị động: khi địch thua bạn từ 3 chỉ số, địch giảm 12% tốc chạy, 10% Tốc đánh và 10% ST',V24(4)]);
+PSN.push('Bát Nạn Ma Công','Nhu Thuật','Linh Áp');PSID.push(110,111,114);
