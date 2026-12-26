@@ -1,7 +1,7 @@
 # Nguyệt Đài: hướng dẫn cập nhật game
 
 **Đọc hết file này trước khi sửa.** Người (hoặc AI) được giao việc phải làm đúng các quy tắc dưới đây.
-Viết theo bản có 115 skill (12/2026). Khi thêm nội dung, cập nhật luôn các con số trong file này.
+Viết theo bản có 120 skill (12/2026). Khi thêm nội dung, cập nhật luôn các con số trong file này.
 
 ## 1. Quy tắc bắt buộc
 1. Chỉ làm đúng việc được giao. Không xóa, đổi tên hay sắp xếp lại code, skill, ảnh đang có.
@@ -25,8 +25,8 @@ Viết theo bản có 115 skill (12/2026). Khi thêm nội dung, cập nhật lu
 
 ## 3. Số thứ tự
 - Số trong bảng skill = vị trí trong `SK` **cộng 1**. Skill 111 là `SK[110]`.
-- Skill tiếp theo: số 116, tức `SK[115]`.
-- Ảnh tiếp theo: `assets/s44.png`, `assets/v25.png` (đã dùng tới `s42`, `v24`).
+- Skill tiếp theo: số 121, tức `SK[120]`.
+- Ảnh tiếp theo: `assets/s46.png`, `assets/v26.png` (đã dùng tới `s44`, `v25`).
 
 ## 4. Cân bằng và phân bậc
 - Tổng 50 điểm. Mỗi chỉ số tối đa 50. Tư chất 0–10, **tốn điểm**, không tăng chỉ số.
@@ -55,14 +55,14 @@ Viết theo bản có 115 skill (12/2026). Khi thêm nội dung, cập nhật lu
 7. `game.js`: thêm số vào `def` hoặc `atk` trong `aiBuild` để máy biết dùng.
 
 ## 6. Thêm ảnh (chỗ dễ hỏng nhất)
-1. `khung-hinh.js`: thêm `SRC.s44='assets/s44.png';SRC.v25='assets/v25.png';` ở cuối.
+1. `khung-hinh.js`: thêm `SRC.s46='assets/s46.png';SRC.v26='assets/v26.png';` ở cuối.
 2. Khung nhân vật: `F4.push(...)` đặt ở **cuối cùng của `game.js`**, sau mọi `F4.push` khác. Chèn vào giữa sẽ làm lệch ảnh các skill cũ.
-3. Lấy mốc ngay trước khi push: `const BN2=F4.length+10;` (hiện là 110). Mỗi khung: `[x, y, rộng, cao, tâm thân]`.
+3. Lấy mốc ngay trước khi push: `const BN3=F4.length+10;` (`BN` và `BN2` đã dùng; hàng thứ k là `BN3+k`). Mỗi khung: `[x, y, rộng, cao, tâm thân]`.
 4. Trong `drawBody`:
-   - Thêm `q[0]>=BN2?'44':` **trước** `q[0]>=BN?'42':`.
+   - Thêm `q[0]>=BN3?'46':` **trước** `q[0]>=BN2?'44':`.
    - Mọi lệnh gán `q=[...]` phải nằm **trước** dòng `const nw=...`.
-5. Thêm `'44'` vào danh sách `for(const n of [...,'42'])` (tạo ảnh đổi màu cho máy).
-6. Hiệu ứng: tạo `V25` giống `V24` trong `skill.js`, đặt `r.im='v25'`.
+5. Thêm `'46'` vào danh sách `for(const n of [...,'44'])` (tạo ảnh đổi màu cho máy).
+6. Hiệu ứng: tạo `V26` giống `V25` trong `skill.js`, đặt `r.im='v26'`.
 7. Cắt ảnh: giữ nét tối và vầng sáng mờ, không cắt cụt, không lấn khung bên cạnh. Ghép lên nền màu khác để soát trước khi bàn giao.
 
 ## 7. Kiểm tra trước khi bàn giao
