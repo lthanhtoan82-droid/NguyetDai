@@ -28,7 +28,7 @@ function boost(a){const p=[...a.p0];
  for(let t=0;t<(a.ctl||0);t++)for(const[i,n]of Object.entries(COTHAN[t][1]))p[i]+=n;
  if(a.sl.includes(78)&&!lack(78,a.p0,a.tc).length){a.tkk=Math.max(0,Math.min(9,Math.floor((1-a.hp/a.max)*10+1e-9)));const k=1+pv(a,.05)*a.tkk;p[4]*=k;for(const i of[5,6])p[i]=Math.min(50,p[i]*k)}
  if(a.giant>0)for(const i of[0,1,4,5,6,7])p[i]*=1.25;
- if(a.hn>0){let s=0;for(const i of[1,2,4,5,6,7]){s+=p[i]*.3;p[i]*=.7}p[0]+=Math.min(15,s)}for(const i of a.bnz||[])p[i]=0;if(a.bnw)for(const i of[4,5,6])p[i]+=2*(a.bnh||0);return p}
+ if(a.hn>0){let s=0;for(const i of[1,2,4,5,6,7]){s+=p[i]*.3;p[i]*=.7}p[0]+=Math.min(15,s)}for(const i of a.bnz||[])p[i]=0;if(a.bnw)for(const i of[4,5,6])p[i]+=pv(a,2)*(a.bnh||0);return p}
 const has=(a,i)=>a.sl.includes(i)&&!lack(i,a.p0||a.p,a.tc).length;
 let lastSk=-1;
 const NOCOPY=[0,8,14,57,58,69,...PSID];
