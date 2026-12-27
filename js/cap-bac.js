@@ -28,7 +28,7 @@ function boost(a){const p=[...a.p0];
  for(let t=0;t<(a.ctl||0);t++)for(const[i,n]of Object.entries(COTHAN[t][1]))p[i]+=n;
  if(a.sl.includes(78)&&!lack(78,a.p0,a.tc).length){a.tkk=Math.max(0,Math.min(9,Math.floor((1-a.hp/a.max)*10+1e-9)));const k=1+pv(a,.05)*a.tkk;p[4]*=k;for(const i of[5,6])p[i]=Math.min(50,p[i]*k)}
  if(a.giant>0)for(const i of[0,1,4,5,6,7])p[i]*=1.25;
- if(a.hn>0){let s=0;for(const i of[1,2,4,5,6,7]){s+=p[i]*.3;p[i]*=.7}p[0]+=Math.min(15,s)}for(const i of a.bnz||[])p[i]=0;if(a.bnw)for(const i of[4,5,6])p[i]+=pv(a,2)*(a.bnh||0);return p}
+ if(a.hn>0){let s=0;for(const i of[1,2,4,5,6,7]){s+=p[i]*.3;p[i]*=.7}p[0]+=Math.min(15,s)}if(a.lh)for(let i=0;i<10;i++)p[i]+=2*a.lh+(i==7?4*a.lh:0);for(const i of a.bnz||[])p[i]=0;if(a.bnw)for(const i of[4,5,6])p[i]+=pv(a,2)*(a.bnh||0);if(a.htk){const t=a.htk.t,k=t<5?1-.2*Math.floor(t):0;for(let i=0;i<10;i++)p[i]*=k}return p}
 const has=(a,i)=>a.sl.includes(i)&&!lack(i,a.p0||a.p,a.tc).length;
 let lastSk=-1;
 const NOCOPY=[0,8,14,57,58,69,...PSID];
@@ -43,7 +43,7 @@ function setTc(d){tc=Math.max(0,Math.min(10,tc+Math.min(d,50-sum(pts)-tc)));stat
 function detail(){if(info<0)return'';const i=info,s=SK[i],[r,need,req]=rank(i),miss=lack(i,pts,tcx());
 return`<div class="dt" style="border-color:${RC[r]}"><img alt="" src="${ico(i)}"><div><b>${s[0]}</b><br><span style="color:${RC[r]}">${RANK[r]} cấp</span>, loại ${TABS[cat(i)]}<br>${s[3]}<br>Mana ${s[1]}, hồi chiêu ${s[2]}s (thực tế ${(s[2]*(1-pts[9]*.025)).toFixed(1)}s)<br>Yêu cầu: tư chất ${need}${req.map(([k,m])=>', '+ST[k][0]+' '+m).join('')}${miss.length?`<br><span style="color:#ff8a6a">Chưa đủ: ${miss.join(', ')}. Vào đấu sẽ không dùng được.</span>`:''}<div class="row">${btn('Đặt vào phím '+KEYS[sel],`info=-1;put(${i})`,'go')}${btn('Đóng','info=-1;build()')}</div></div></div>`}
 let tab=0;const TABS=['Tất cả','Tấn công','Phòng thủ','Buff','Khống chế'];
-const cat=i=>[5,6,13,20,25,30,32,34,38,42,51,55,61,67,70,78,81,83,86,89,111].includes(i)?2:[0,1,11,14,15,21,26,29,45,46,56,57,60,62,63,64,69,71,73,74,90,92,94,96,102,104,106,109,110,113,116,118,119].includes(i)?3:[16,18,19,27,31,33,35,37,40,49,52,65,72,114].includes(i)?4:1;
+const cat=i=>[5,6,13,20,25,30,32,34,38,42,51,55,61,67,70,78,81,83,86,89,111].includes(i)?2:[0,1,11,14,15,21,26,29,45,46,56,57,60,62,63,64,69,71,73,74,90,92,94,96,102,104,106,109,110,113,116,118,119,122,123,125,127,128].includes(i)?3:[126,16,18,19,27,31,33,35,37,40,49,52,65,72,114].includes(i)?4:1;
 function build(){const sy=ui.scrollTop;scene='build';ui.innerHTML=`<h2>Xếp skill</h2><div class="pn">Chọn một ô phím, rồi chọn skill để đặt vào. Skill đang ở ô khác sẽ đổi chỗ.
 <div class="row">${slots.map((s,i)=>btn(`${KEYS[i]}: ${SK[s][0]}`,`sel=${i};build()`,i==sel?'go':'')).join('')}</div><div class="row">${TABS.map((t,k)=>btn(`${t} (${k?SK.filter((s,i)=>cat(i)==k).length:SK.length})`,`tab=${k};ui.scrollTop=0;build()`,k==tab?'go':'')).join('')}</div><div class="cd">${SK.map((s,i)=>tab&&cat(i)!=tab?'':`<button class="${slots[sel]==i?'go':''}" style="border-color:${RC[rank(i)[0]]}" onclick="info=${i};build()"><img alt="" src="${ico(i)}">${s[0]}${slots.includes(i)?` [${KEYS[slots.indexOf(i)]}]`:''}</button>`).join('')}</div></div><div class="row">${btn('Về menu','menu()')}${btn('Tiếp: chỉ số','info=-1;stats()','go')}</div>${detail()}`;ui.scrollTop=sy}
 function put(s){const j=slots.indexOf(s);if(j>=0)slots[j]=slots[sel];slots[sel]=s;sel=(sel+1)%5;build()}
@@ -67,6 +67,10 @@ R['Ách Nạn Độc Thể']=[1,3,[]];R['Huyết Ma Kinh']=[2,4,[]];R['Độc T�
 
 R['Đạo Tâm Chủng Ma']=[2,5,[[8,4]]];R['Thần Chiếu Ngọc Sách']=[2,4,[]];R['Pháp Thiên Tượng Địa']=[3,7,[[0,20]]];R['Ngũ Lôi Quyết']=[1,3,[]];R['Trảm Thiên']=[3,8,[[0,22],[2,18]]];
 R['Kình Thiên Kiếm']=[3,8,[[0,22]]];R['Hung Thần Ác Trảo']=[1,3,[[0,14]]];R['Bách Hoa Điêu Linh']=[3,7,[[8,4]]];R['Niết Bàn Chỉ']=[2,4,[]];R['Thập Nhật Phần Thiên']=[3,10,[[8,9]]];
+R['Tử Vi Chân Quyết']=[3,8,[[8,5],[0,20]]];
+R['Hình Thiên Biến']=[3,9,[]];R['Đạo Tiên Thể']=[1,2,[]];R['Ngự Kiếm Thuật']=[2,6,[[8,9]]];R['Thiên Thủ']=[2,5,[[0,18]]];
 const tcx=(t=tc,l=slots)=>l.includes(106)&&t>=4?Math.min(10,t+5):t;
 
 R['Bát Nạn Ma Công']=[3,9,[[3,10],[7,20]]];R['Nhu Thuật']=[1,1,[]];R['Hắc Lang Quyền']=[2,5,[[2,16]]];R['Thần Niệm Hóa Thiên']=[3,8,[[8,5],[0,20]]];R['Linh Áp']=[1,3,[]];
+
+R['Luân Hồi Quyết']=[3,8,[]];R['Hoàng Tuyền Dẫn']=[2,4,[[8,2]]];R['Thốn Quyền']=[1,2,[]];R['Dưỡng Khí Thuật']=[2,5,[[0,16]]];R['Hồng Trần Kiếp']=[3,9,[[8,5],[7,20]]];

@@ -95,7 +95,7 @@ function V12(r){r.im='v12';return r}
 function V13(r){r.im='v13';return r}
 function V14(r){r.im='v14';return r}
 function V7(r){r.im='v7';return r}
-const PASSIVE=['immortal','tiger','iron','taiji','buff','will','rage','shield','blink','sword','calm','tieuluc','cuuu','actrao','nieban','sun','seven','dark','mirror','ubo','clone','absorb','stealth'];
+const PASSIVE=['immortal','tiger','iron','taiji','buff','will','rage','shield','blink','sword','calm','tieuluc','cuuu','ngukiem','actrao','nieban','sun','seven','dark','mirror','ubo','clone','absorb','stealth'];
 function popClone(owner,att){const c=owner.clone;owner.clone=null;vfx(SK[32][4],c.x,375,.45);say({x:c.x,y:0},'Ảo ảnh!','#cdf');S.parry();damage(owner,att,40,1,.4,20)}
 function V6(r){r.im='v6';return r}
 function V5(r){r.im='v5';return r}
@@ -158,7 +158,7 @@ function daiThien(a,o){const last=a.dtl||(a.dtl={});if(!owns(a,99)||end)return;l
    last[k]=v}
  if(n){say(o,'Đại Thiên Lục ×2','#c58cff');vfx(SK[99][4],o.x,385-o.y,.45,o.f,1)}}
 // cộng dồn sát thương cho Bất Diệt Thể; trả về true nếu vừa kích hoạt
-function took(d,v){d.taken=(d.taken||0)+v;if(!d.sl.includes(86)||lack(86,d.p0||d.p,d.tc).length||d.bdcd>0||d.hp<=0)return false;
+function took(d,v){if(d.nk&&d.nk.length){const s=d.nk[d.nk.length-1];if((s.hp-=v)<=0){d.nk.pop();say({x:d.x,y:d.y+70},'Vỡ phi kiếm','#9df')}}if(d.suns>0){d.sunhit=(d.sunhit||0)+v;while(d.sunhit>=400&&d.suns>0){d.sunhit-=400;d.suns--;say({x:d.x,y:d.y+70},'Tắt 1 mặt trời','#ffb347')}}d.taken=(d.taken||0)+v;if(!d.sl.includes(86)||lack(86,d.p0||d.p,d.tc).length||d.bdcd>0||d.hp<=0)return false;
  d.bdsum=(d.bdsum||0)+v;if(d.bdsum<300)return false;
  d.bdsum=0;d.bdcd=6;d.bd=pv(d,1);d.inv=Math.max(d.inv,d.bd);d.st=0;d.push=0;say({x:d.x,y:d.y+45},'Bất Diệt!','#ffd35c');vfx(SK[86][4],d.x,375-d.y,.6,1,1.2);return true}
 // Dịch Cân Kinh
@@ -205,8 +205,29 @@ SK.push(
 ['Hung Thần Ác Trảo',25,11,'8 giây: J thành chuỗi 5 đòn trảo (26, 26, 40 hất tại chỗ, 45 đập xuống, 55 chém X). Đòn X gây chảy máu 12 HP/s trong 4s và ấn khiến địch chịu thêm 25% ST trong 5s. Hồi chiêu tính sau khi hết',V25(1)],
 ['Bách Hoa Điêu Linh',40,13.5,'Luồng hoa bay nhanh: 80 + 1,2 × Mana hiện có của địch, trúng thì đốt sạch Mana địch',V25(2)],
 ['Niết Bàn Chỉ',15,6,'Giữ phím tối đa 4s: mỗi giây tốn 18 Mana, hồi 45 HP (tối đa 180). Trúng đòn là ngắt. Hồi chiêu tính sau khi ngừng',V25(3)],
-['Thập Nhật Phần Thiên',0,0,'Giữ phím: mỗi 0,5s hiến vĩnh viễn 10% Mana tối đa đổi 1 mặt trời (tối đa 10). Mỗi mặt trời đốt địch toàn sân 6 ST/s, thêm một mặt trời thì tất cả mạnh thêm 15%. Đủ 10 mặt trời thì hết Mana cả trận',V25(4)]);
+['Thập Nhật Phần Thiên',0,0,'Giữ phím: mỗi 0,5s hiến vĩnh viễn 10% Mana tối đa đổi 1 mặt trời (tổng tối đa 10 lần hiến). Mỗi mặt trời đốt địch toàn sân 3 ST/s, thêm một mặt trời thì tất cả mạnh thêm 8%. Cứ chịu 400 ST thì tắt 1 mặt trời, không hoàn Mana',V25(4)]);
 // Thập Nhật: tổng ST mỗi giây của n mặt trời
-const sunDps=(a,n)=>pv(a,6)*n*(1+.15*(n-1));
+const sunDps=(a,n)=>n?pv(a,3)*n*(1+.08*(n-1)):0;
 // sát thương trực tiếp theo thời gian (chảy máu, mặt trời)
 function dot(o,d,v,c){if(d.inv>0||end||d.hp<=0)return;v=Math.max(1,Math.round(v*(d.aoc>0?1.25:1)));d.hp=Math.max(0,d.hp-v);say(d,v,c);took(d,v);if(!d.hp&&!phoenix(d,o)){end=1;d.st=99;S.ko();setTimeout(()=>over(d==E),1500)}}
+
+const V26=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v26';return r};
+SK.push(['Tử Vi Chân Quyết',50,15,'Hư ảnh Tử Vi chém 3 nhát quét toàn sân, mỗi nhát 90 ST phép. Địch dưới 20 điểm Kháng hiệu ứng: mỗi điểm thiếu +5% ST (tối đa gấp đôi). Đỡ (K) được; bị ngắt thì mất các nhát còn lại',V26(0)]);
+
+SK.push(
+['Hình Thiên Biến',0,0,'Bị động, 1 lần/trận: trúng đòn chí tử thì khóa 1 HP trong 20s, không chết và không hồi máu được; hồi Mana và hồi chiêu nhanh 2,5 lần. Hết 20s có thể bị hạ',V26(1)],
+['Đạo Tiên Thể',0,0,'Bị động: hồi Mana tăng 40% và thêm 5 Mana/s',V26(2)],
+['Ngự Kiếm Thuật',25,2,'Gọi 1 phi kiếm (tối đa 7), tự đâm địch ở gần 30 ST phép. Mỗi kiếm tốn 4 Mana/s, có 120 HP (bạn trúng đòn thì kiếm chịu cùng). Cần hồi Mana từ 12/s: 23 điểm Mana, hoặc Đạo Tiên Thể và 9 điểm',V26(3)],
+['Thiên Thủ',35,10,'8 bàn tay ảo lao tới từ nhiều phía, mỗi tay 28 ST (nửa hưởng Sức mạnh, tính Kháng phép), gây khựng. Chạy nhanh khỏi chỗ bị nhắm thì né được',V26(4)]);
+PSN.push('Hình Thiên Biến','Đạo Tiên Thể');PSID.push(121,122);
+// Mana hồi mỗi giây
+const mreg=a=>{const dt2=owns(a,122);return((3+a.p[8]*.4)*(a.sl.includes(56)?1+pv(a,.15):1)*(dt2?1.4:1)+(dt2?5:0))*(a.htb>0?2.5:1)};
+
+const V27=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v27';return r};
+SK.push(
+['Luân Hồi Quyết',0,0,'Bị động: máu xuống dưới 1000 rồi hồi lại trên 1000 thì được 1 Ấn (tối đa 6). Mỗi Ấn: +2 mọi chỉ số, hồi chiêu nhanh thêm 6%, +4 điểm Kháng hiệu ứng (khoảng 5%)',V27(0)],
+['Hoàng Tuyền Dẫn',30,10,'Mở cổng sau lưng địch 2,5s, hút lùi địch vào cổng, mỗi 0,5s gây 20 ST phép khi ở gần',V27(1)],
+['Thốn Quyền',0,0,'Bị động: Parry thành công thì trong 2s, đòn vật lý trúng kế tiếp bỏ qua toàn bộ Giáp và Kháng vật lý',V27(2)],
+['Dưỡng Khí Thuật',0,0,'Bị động: mỗi 1s không ra đòn tích +15 ST (không giới hạn), xả vào đòn trúng đầu tiên. Một đòn vẫn tối đa 40% máu địch',V27(3)],
+['Hồng Trần Kiếp',50,0,'1 lần/trận: huyết quang xuyên thẳng 120 ST phép (né bằng nhảy). Trúng: chỉ số địch giảm 20% mỗi giây, về 0 trong 12s rồi hồi lại',V27(4)]);
+PSN.push('Luân Hồi Quyết','Thốn Quyền','Dưỡng Khí Thuật');PSID.push(125,127,128);
