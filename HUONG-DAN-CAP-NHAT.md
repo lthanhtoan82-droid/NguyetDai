@@ -1,7 +1,7 @@
 # Nguyệt Đài: hướng dẫn cập nhật game
 
 **Đọc hết file này trước khi sửa.** Người (hoặc AI) được giao việc phải làm đúng các quy tắc dưới đây.
-Viết theo bản có 120 skill (12/2026). Khi thêm nội dung, cập nhật luôn các con số trong file này.
+Viết theo bản có 130 skill (12/2026). Khi thêm nội dung, cập nhật luôn các con số trong file này.
 
 ## 1. Quy tắc bắt buộc
 1. Chỉ làm đúng việc được giao. Không xóa, đổi tên hay sắp xếp lại code, skill, ảnh đang có.
@@ -25,8 +25,8 @@ Viết theo bản có 120 skill (12/2026). Khi thêm nội dung, cập nhật lu
 
 ## 3. Số thứ tự
 - Số trong bảng skill = vị trí trong `SK` **cộng 1**. Skill 111 là `SK[110]`.
-- Skill tiếp theo: số 121, tức `SK[120]`.
-- Ảnh tiếp theo: `assets/s46.png`, `assets/v26.png` (đã dùng tới `s44`, `v25`).
+- Skill tiếp theo: số 131, tức `SK[130]`.
+- Ảnh tiếp theo: `assets/s50.png`, `assets/v28.png` (đã dùng tới `s48`, `v27`).
 
 ## 4. Cân bằng và phân bậc
 - Tổng 50 điểm. Mỗi chỉ số tối đa 50. Tư chất 0–10, **tốn điểm**, không tăng chỉ số.
@@ -57,7 +57,7 @@ Viết theo bản có 120 skill (12/2026). Khi thêm nội dung, cập nhật lu
 ## 6. Thêm ảnh (chỗ dễ hỏng nhất)
 1. `khung-hinh.js`: thêm `SRC.s46='assets/s46.png';SRC.v26='assets/v26.png';` ở cuối.
 2. Khung nhân vật: `F4.push(...)` đặt ở **cuối cùng của `game.js`**, sau mọi `F4.push` khác. Chèn vào giữa sẽ làm lệch ảnh các skill cũ.
-3. Lấy mốc ngay trước khi push: `const BN3=F4.length+10;` (`BN` và `BN2` đã dùng; hàng thứ k là `BN3+k`). Mỗi khung: `[x, y, rộng, cao, tâm thân]`.
+3. Lấy mốc ngay trước khi push: `const BN5=F4.length+10;` (`BN` đến `BN4` đã dùng; hàng thứ k là `BN5+k`). Mỗi khung: `[x, y, rộng, cao, tâm thân]`.
 4. Trong `drawBody`:
    - Thêm `q[0]>=BN3?'46':` **trước** `q[0]>=BN2?'44':`.
    - Mọi lệnh gán `q=[...]` phải nằm **trước** dòng `const nw=...`.
@@ -77,3 +77,4 @@ Viết theo bản có 120 skill (12/2026). Khi thêm nội dung, cập nhật lu
 ## 8. Mẫu giao việc
 > Đọc `HUONG-DAN-CAP-NHAT.md` trước. Việc cần làm: ... Ảnh gốc gửi kèm: ...
 > Không sửa gì ngoài yêu cầu. Trả về file zip đúng cấu trúc, chỉ gồm file thay đổi, và liệt kê đã làm gì, chưa thử được gì.
+
