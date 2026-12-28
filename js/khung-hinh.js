@@ -22,3 +22,5 @@ const F={"idle": [[357, 28, 68, 86, 35], [456, 29, 68, 85, 33], [558, 24, 68, 90
 ;SRC.s46='assets/s46.png';SRC.v26='assets/v26.png';
 
 ;SRC.s48='assets/s48.png';SRC.v27='assets/v27.png';
+
+;SRC.s50='assets/s50.png';SRC.v28='assets/v28.png';

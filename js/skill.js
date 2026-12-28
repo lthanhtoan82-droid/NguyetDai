@@ -231,3 +231,12 @@ SK.push(
 ['Dưỡng Khí Thuật',0,0,'Bị động: mỗi 1s không ra đòn tích +15 ST (không giới hạn), xả vào đòn trúng đầu tiên. Một đòn vẫn tối đa 40% máu địch',V27(3)],
 ['Hồng Trần Kiếp',50,0,'1 lần/trận: huyết quang xuyên thẳng 120 ST phép (né bằng nhảy). Trúng: chỉ số địch giảm 20% mỗi giây, về 0 trong 12s rồi hồi lại',V27(4)]);
 PSN.push('Luân Hồi Quyết','Thốn Quyền','Dưỡng Khí Thuật');PSID.push(125,127,128);
+
+const V28=row=>{const r=[row*170,170,220,110,330,550,770];r.im='v28';return r};
+SK.push(
+['La Sinh Môn',25,11,'Dựng cửa quỷ trước mặt 4,5s (250 HP): chặn địch đi qua (nhảy cao thì vượt được), đỡ đòn vật lý và đạn từ phía trước. Mọc trúng địch: 45 ST',V28(0)],
+['Mộng Kiếm Ca',35,10.5,'3 hư ảnh kiếm lần lượt đâm vào chỗ địch đứng, mỗi nhát 55 ST vật lý, khựng 0,4s, nhát cuối phá đỡ. Lướt ra xa để né',V28(1)],
+['Ngũ Cầm Quyền',0,0,'Bị động: J thành Hổ trảo 45, nhảy + J thành Hạc cước 42, ngồi + J thành Hùng chưởng 48, Parry xong Linh Hầu bắn tên 38, lướt trúng địch là Linh Lộc húc 35 (hồi 2s)',V28(2)],
+['Thiên Nhãn Thông',0,0,'Bị động: hiện toàn bộ skill đối thủ đang mang dưới thanh máu của họ',V28(3)],
+['Phong Thiên Thủ',0,0,'Bị động: khung Parry dài hơn 35%. Parry thành công thì địch bị phong 1,5s, chỉ đi lại và đỡ được (6s mới phong lại được)',V28(4)]);
+PSN.push('Ngũ Cầm Quyền','Thiên Nhãn Thông','Phong Thiên Thủ');PSID.push(132,133,134);
