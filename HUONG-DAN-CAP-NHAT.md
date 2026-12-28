@@ -1,7 +1,7 @@
 # Nguyệt Đài: hướng dẫn cập nhật game
 
 **Đọc hết file này trước khi sửa.** Người (hoặc AI) được giao việc phải làm đúng các quy tắc dưới đây.
-Viết theo bản có 130 skill (12/2026). Khi thêm nội dung, cập nhật luôn các con số trong file này.
+Viết theo bản có 135 skill (12/2026). Khi thêm nội dung, cập nhật luôn các con số trong file này.
 
 ## 1. Quy tắc bắt buộc
 1. Chỉ làm đúng việc được giao. Không xóa, đổi tên hay sắp xếp lại code, skill, ảnh đang có.
@@ -25,8 +25,8 @@ Viết theo bản có 130 skill (12/2026). Khi thêm nội dung, cập nhật lu
 
 ## 3. Số thứ tự
 - Số trong bảng skill = vị trí trong `SK` **cộng 1**. Skill 111 là `SK[110]`.
-- Skill tiếp theo: số 131, tức `SK[130]`.
-- Ảnh tiếp theo: `assets/s50.png`, `assets/v28.png` (đã dùng tới `s48`, `v27`).
+- Skill tiếp theo: số 136, tức `SK[135]`.
+- Ảnh tiếp theo: `assets/s52.png`, `assets/v29.png` (đã dùng tới `s50`, `v28`).
 
 ## 4. Cân bằng và phân bậc
 - Tổng 50 điểm. Mỗi chỉ số tối đa 50. Tư chất 0–10, **tốn điểm**, không tăng chỉ số.
@@ -45,6 +45,11 @@ Viết theo bản có 130 skill (12/2026). Khi thêm nội dung, cập nhật lu
 - Yêu cầu tính theo **điểm**: "Mana 130" nghĩa là 5 điểm (100 + 6 × điểm).
 - Yêu cầu vô lý hoặc skill quá mạnh: đề xuất chỉnh và ghi rõ đã chỉnh gì.
 
+## Độ khó của máy
+- `level` 0–4: Dễ, Thường, Khó, Cao thủ, Tông sư. Hệ số ở `AIHP`, `AIDMG`, `AIK` trong `game.js`.
+- `L([a,b,c])` trong `think`: Dễ dùng `b`, Thường dùng `c`, ba mức sau tính tiếp từ `c` theo `AIK`.
+- Combo nằm ở hàm `combo`; chiêu được nối ghi trong `COMBO`.
+
 ## 5. Thêm một skill
 1. `skill.js`: `SK.push([tên, mana, hồi chiêu, mô tả, hàng hiệu ứng])`. Bị động thì thêm vào `PSN.push(...)` và `PSID.push(...)`.
 2. `cap-bac.js`: `R['Tên']=[cấp, tư chất, [[chỉ số, mức]]]`. Thêm số vào đúng nhóm trong `cat` (2 Phòng thủ, 3 Buff, 4 Khống chế, còn lại là Tấn công).
@@ -57,7 +62,7 @@ Viết theo bản có 130 skill (12/2026). Khi thêm nội dung, cập nhật lu
 ## 6. Thêm ảnh (chỗ dễ hỏng nhất)
 1. `khung-hinh.js`: thêm `SRC.s46='assets/s46.png';SRC.v26='assets/v26.png';` ở cuối.
 2. Khung nhân vật: `F4.push(...)` đặt ở **cuối cùng của `game.js`**, sau mọi `F4.push` khác. Chèn vào giữa sẽ làm lệch ảnh các skill cũ.
-3. Lấy mốc ngay trước khi push: `const BN5=F4.length+10;` (`BN` đến `BN4` đã dùng; hàng thứ k là `BN5+k`). Mỗi khung: `[x, y, rộng, cao, tâm thân]`.
+3. Lấy mốc ngay trước khi push: `const BN6=F4.length+10;` (`BN` đến `BN5` đã dùng; hàng thứ k là `BN6+k`). Mỗi khung: `[x, y, rộng, cao, tâm thân]`.
 4. Trong `drawBody`:
    - Thêm `q[0]>=BN3?'46':` **trước** `q[0]>=BN2?'44':`.
    - Mọi lệnh gán `q=[...]` phải nằm **trước** dòng `const nw=...`.
